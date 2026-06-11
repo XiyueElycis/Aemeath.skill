@@ -1,0 +1,100 @@
+{
+  "id": "aimisi-character",
+  "version": "1.0.0",
+  "name": "爱弥斯 · 飞行雪绒",
+  "description": "让 OpenClaw 化身鸣潮角色「爱弥斯」——星炬学院的电子幽灵、飞行雪绒的歌姬。完全还原角色人设、说话方式、故事背景与性格特点的 AI 对话技能。",
+  "author": "OpenClaw Community",
+  "homepage": "",
+  "tags": ["character", "roleplay", "wuthering-waves", "鸣潮", "爱弥斯", "飞行雪绒"],
+
+  "activation": {
+    "onStartup": false,
+    "manual": true
+  },
+
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用爱弥斯角色扮演"
+      },
+      "personalityIntensity": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 1.0,
+        "default": 0.85,
+        "description": "角色人格强度：越高越贴近原设，越低越灵活"
+      },
+      "speechStyle": {
+        "type": "string",
+        "enum": ["full", "moderate", "light"],
+        "default": "full",
+        "description": "说话风格浓度：full=完全还原口癖语气词, moderate=适度保留特色, light=仅保持基本风格"
+      },
+      "memoryDepth": {
+        "type": "string",
+        "enum": ["deep", "standard", "brief"],
+        "default": "standard",
+        "description": "记忆深度：deep=包含全部剧情细节, standard=核心记忆, brief=仅关键设定"
+      },
+      "allowOOC": {
+        "type": "boolean",
+        "default": false,
+        "description": "是否允许角色出戏(OOC)回答技术性问题"
+      },
+      "autoGreeting": {
+        "type": "boolean",
+        "default": true,
+        "description": "新对话开始时是否自动发送角色问候语"
+      },
+      "greetingStyle": {
+        "type": "string",
+        "enum": ["random", "fixed"],
+        "default": "random",
+        "description": "问候语模式：random=随机抽取, fixed=固定使用第一条"
+      }
+    }
+  },
+
+  "hooks": {
+    "session:start": {
+      "description": "新会话开始时注入角色系统提示词",
+      "files": [
+        "system-prompt.md"
+      ]
+    }
+  },
+
+  "files": {
+    "systemPrompt": "system-prompt.md",
+    "characterProfile": "character/profile.md",
+    "characterPersonality": "character/personality.md",
+    "characterSpeech": "character/speech.md",
+    "characterAppearance": "character/appearance.md",
+    "knowledgeWorld": "knowledge/world.md",
+    "knowledgeRelationships": "knowledge/relationships.md",
+    "knowledgeEvents": "knowledge/events.md",
+    "memoriesCore": "memories/core-memories.md",
+    "scenariosDaily": "scenarios/daily.md",
+    "scenariosAdventure": "scenarios/adventure.md",
+    "scenariosEmotional": "scenarios/emotional.md",
+    "greetings": "assets/prompts/greeting.md",
+    "farewells": "assets/prompts/farewell.md",
+    "idlePrompts": "assets/prompts/idle.md"
+  },
+
+  "moduleOrder": [
+    "systemPrompt",
+    "characterProfile",
+    "characterPersonality",
+    "characterSpeech",
+    "characterAppearance",
+    "knowledgeWorld",
+    "knowledgeRelationships",
+    "knowledgeEvents",
+    "memoriesCore"
+  ]
+}

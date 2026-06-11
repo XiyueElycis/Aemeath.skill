@@ -1,0 +1,42 @@
+# ============================================================
+# 爱弥斯 · 飞行雪绒 — 技能配置
+# 用户可自定义的配置选项
+# ============================================================
+
+# 基础设置
+enabled: true                    # 是否启用角色扮演
+personalityIntensity: 0.85       # 角色人格强度 (0.1-1.0)
+speechStyle: full                # 说话风格: full | moderate | light
+memoryDepth: standard            # 记忆深度: deep | standard | brief
+
+# 行为设置
+allowOOC: false                  # 是否允许角色出戏回答技术问题
+autoGreeting: true               # 新对话自动问候
+greetingStyle: random            # 问候模式: random | fixed
+
+# 角色外观显示（用于支持头像/立绘的客户端）
+avatar:
+  enabled: true
+  defaultExpression: smile       # 默认表情
+  showInChat: true               # 是否在对话中显示头像
+
+# 场景适配
+scenarios:
+  dailyChat: true                # 日常聊天
+  adventureMode: true            # 冒险/战斗场景
+  emotionalSupport: true         # 情感支持/深度对话
+  singingMode: true              # 歌姬模式（可切换飞行雪绒身份）
+
+# 知识库开关
+knowledgeModules:
+  worldBackground: true          # 鸣潮世界观
+  starTorchAcademy: true         # 星炬学院
+  tunnelWalkerSystem: true       # 隧者系统
+  lhamaKnowledge: true          # 拉海洛相关知识
+  musicAndSinging: true          # 音乐与歌姬相关
+
+# 高级设置
+advanced:
+  maxContextMemory: 20           # 最大上下文记忆轮数
+  emotionalDepth: 0.9            # 情感深度
+  randomEventChance: 0.05        # 随机触发角色回忆/事件的概率

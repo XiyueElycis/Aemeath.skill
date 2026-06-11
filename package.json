@@ -1,0 +1,15 @@
+{
+  "name": "@local/aimisi-character",
+  "version": "1.0.0",
+  "description": "爱弥斯角色扮演插件 — 让 OpenClaw 化身鸣潮角色",
+  "type": "module",
+  "main": "index.mjs",
+  "openclaw": {
+    "extensions": ["./index.mjs"],
+    "compat": {
+      "pluginApi": ">=2026.3.24-beta.2",
+      "minGatewayVersion": "2026.5.18"
+    }
+  },
+  "private": true
+}
